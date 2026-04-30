@@ -1,0 +1,197 @@
+.Payment-section {
+    background: #18181b;
+    color: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 32px 0 #000a, 0 1.5px 4px 0 #0002;
+    padding: 32px 28px 20px 28px;
+    width: 340px;
+    margin: 40px auto;
+    font-family: 'Inter', Arial, sans-serif;
+    position: relative;
+    text-align: center;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: -30px;
+    margin-bottom: 15px;
+    /* border: 1px dotted yellow; */
+}
+/* .sec-pay {
+    margin-bottom: -11.2px;
+} */
+#close {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #d1ab90;
+    cursor: pointer;
+    transition: color 0.2s;
+    margin-bottom: 20px;
+}
+#close:hover {
+    color: #fff;
+}
+
+.head > h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #d1ffb0;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* .head > h1::before {
+    content: '\1F512';
+    font-size: 1.1em;
+    margin-right: 4px;
+} */
+
+.amount {
+    background: #23232a;
+    border-radius: 12px;
+    padding: 18px 0 10px 0;
+    margin-bottom: 18px;
+    text-align: center;
+}
+.amount p:first-child {
+    color: #bdbdbd;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+    letter-spacing: 0.04em;
+}
+.amount p:last-child {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.01em;
+}
+
+.card-number, .info {
+    background: #23232a;
+    border-radius: 12px;
+    padding: 14px 14px 10px 14px;
+    margin-bottom: 14px;
+}
+.card-number p, .date p, .cvc p {
+    color: #bdbdbd;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+}
+.card-number input, .date input, .cvc input {
+    width: 100%;
+    background: #18181b;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 2px;
+    outline: none;
+    letter-spacing: 0.12em;
+    box-shadow: 0 1px 2px #0002;
+    transition: border 0.2s;
+}
+.card-number input:focus, .date input:focus, .cvc input:focus {
+    border: 1.5px solid #6c63ff;
+}
+
+.info {
+    display: flex;
+    gap: 12px;
+}
+.date, .cvc {
+    flex: 1;
+}
+
+button {
+    width: 100%;
+    background: #6c63ff;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 0 11px 0;
+    margin: 18px 0 10px 0;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #0003;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+/* button::before {
+    content: '\1F512';
+    font-size: 1.1em;
+    margin-right: 4px;
+} */
+button:hover {
+    background: #5548c8;
+}
+
+.Payment-section > p {
+    text-align: center;
+    color: #bdbdbd;
+    font-size: 0.95rem;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+.Payment-section > p span {
+    color: #6c63ff;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+.Payment-section > p::before {
+    content: '\1F512';
+    color: #d1ffb0;
+    font-size: 1em;
+    margin-right: 4px;
+    display: none;
+}
+
+
+#loading-text {
+   font-size: 0.8rem;
+   margin-bottom: 3rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 5px solid rgba(0, 0, 0, 0.1); 
+  border-left-color: rgb(71, 101, 178); 
+  border-radius: 50%;  
+  animation: spin 1s linear infinite; 
+  margin: 2rem auto;
+  
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+#pay-suc-msg {
+    margin-bottom: 4rem;
+    color: lightgreen;
+    margin-top: 2rem;
+}
+
+.fa-solid {
+    font-size: 6rem;
+    margin-top: 3rem;
+    /* margin-bottom: rem; */
+}

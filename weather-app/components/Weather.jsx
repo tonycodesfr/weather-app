@@ -1,40 +1,100 @@
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
+import Parameters from "./Parameters";
 import "../src/weather.css"
 
 
-export default function Weather() {
-   const [location, setLocation] = useState("");
+export default function Weather({changePage, data, cityLocation, setCityLocation}) {
+   // const [location, setLocation] = useState("");
    const [showPayment, setShowPayment] = useState(false);
+   // const [madePayment, setMadepayment] = useState(false);
 
    function requestPayment() {
-     setShowPayment(true)
+      if (cityLocation) {
+         setShowPayment(true);
+      } else {
+         alert("Please enter a city")
+      }
+   }
+   
+   function makePayments() {
+      changePage("Payment");
    }
 
+
+
+    const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${cityLocation}&appid=${apiKey}&units=metric`;
+
+
+   async function fetchWeatherParameters() {
+
+      if (!cityLocation) {
+         return
+      } else {
+             try {
+         const res = await fetch(url);
+
+         if (res.ok) {
+            const weatherParameters = await res.json();
+            console.log(weatherParameters.weather[0].description);
+            console.log(weatherParameters.main.temp)
+            console.log(weatherParameters.main.humidity)
+            console.log(weatherParameters.wind.speed)
+         } else {
+            throw new Error(`HTTP Erros ${res.status}`)
+         }
+      } catch (error) {
+            console.log("Error Details", error)
+      }
+      }
+
+     
+   }
+      useEffect(() => {    
+         if (data) {
+               fetchWeatherParameters();
+         }
+      },[data])
+
+
+
     return ( 
-       <section>
+       <section className="weather-section">
          <h1>Weather App</h1>
             <p>Enter location to check Weather</p>
             <input id="input" 
                type="text" 
                placeholder="Enter city name..."
-               value={location}
-               onChange={(e) => setLocation(e.target.value)}
+               value={cityLocation}
+               onChange={(e) => setCityLocation(e.target.value)}
                />
             <br />
             <button id="btn" onClick={requestPayment}>Check Weather</button>
             { showPayment && (
                <>
-               <p className="Location">There is Weather in {location}</p>
-               <div className="payment">
-                  <p>Unlock Full Weather Report</p>
-                  <p className="price">$5.99</p>
-                  <p className="benefits">Get temperatures, conditions & forecasts</p>
-                  <button className="payBtn" id="payBtn">Pay $5.99</button>
-               </div>
-            </>
+                  <p className="Location">There is Weather in {cityLocation}</p>
+                  <div className="payment">
+                     <p>Unlock Full Weather Report</p>
+                     <p className="price">$5.99</p>
+                     <p className="benefits">Get temperatures, conditions & forecasts</p>
+                     <button className="payBtn" id="payBtn" onClick={makePayments}>Pay $5.99</button>
+                  </div>
+               </>
             )
-
             }
+
+            { data && (
+               <>
+                     
+                     <p id="cur-wea-loc">Current Weather In {cityLocation}</p>
+                     <p id="pre-unl">Premium Unlocked</p>
+                     <Parameters name = "Temperature" value = "34F"/>
+                     {/* <Parameters name = "Temperature" value = "34F"/>
+                     <Parameters name = "Temperature" value = "34F"/>
+                     <Parameters name = "Temperature" value = "34F"/> */}
+                     
+               </>
+            )}
        </section>
     );
 }
