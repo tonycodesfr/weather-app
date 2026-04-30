@@ -6,6 +6,11 @@ import "../src/weather.css"
 export default function Weather({changePage, data, cityLocation, setCityLocation}) {
    // const [location, setLocation] = useState("");
    const [showPayment, setShowPayment] = useState(false);
+   const [TempPar, setTemPar] = useState("");
+   const [HumidityPar, setHumidityPar] = useState("");
+   const [windSpeedPar, setWindSpeedPar] = useState("");
+   const [ConditionPar, setConditionPar] = useState("");
+   const [parametersReady, setParameterReady] = useState(false);
    // const [madePayment, setMadepayment] = useState(false);
 
    function requestPayment() {
@@ -21,7 +26,6 @@ export default function Weather({changePage, data, cityLocation, setCityLocation
    }
 
 
-
     const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
     const url = `https://api.openweathermap.org/data/2.5/weather?q=${cityLocation}&appid=${apiKey}&units=metric`;
 
@@ -35,11 +39,13 @@ export default function Weather({changePage, data, cityLocation, setCityLocation
          const res = await fetch(url);
 
          if (res.ok) {
-            const weatherParameters = await res.json();
-            console.log(weatherParameters.weather[0].description);
-            console.log(weatherParameters.main.temp)
-            console.log(weatherParameters.main.humidity)
-            console.log(weatherParameters.wind.speed)
+            const weatherParameters = await res.json(); 
+            setTemPar(weatherParameters.main.temp);
+            setHumidityPar(weatherParameters.main.humidity);
+            setConditionPar(weatherParameters.weather[0].description)
+            setWindSpeedPar(weatherParameters.wind.speed);
+            setParameterReady(true);
+
          } else {
             throw new Error(`HTTP Erros ${res.status}`)
          }
@@ -88,11 +94,10 @@ export default function Weather({changePage, data, cityLocation, setCityLocation
                      
                      <p id="cur-wea-loc">Current Weather In {cityLocation}</p>
                      <p id="pre-unl">Premium Unlocked</p>
-                     <Parameters name = "Temperature" value = "34F"/>
-                     {/* <Parameters name = "Temperature" value = "34F"/>
-                     <Parameters name = "Temperature" value = "34F"/>
-                     <Parameters name = "Temperature" value = "34F"/> */}
-                     
+                     <Parameters name = "Temperature" value = {TempPar}/>
+                     <Parameters name = "Humidity" value = {HumidityPar}/>
+                     <Parameters name = "Wind Speed" value = {windSpeedPar}/>
+                     <Parameters name = "Description" value = {ConditionPar}/>                     
                </>
             )}
        </section>
